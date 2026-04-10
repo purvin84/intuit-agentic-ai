@@ -1,0 +1,29 @@
+# Local testing profile — uses real AWS services
+# Run with: java -jar target/*.jar --spring.profiles.active=local
+
+spring:
+  config:
+    activate:
+      on-profile: local
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+
+# Override S3 bucket names if needed (setup-aws.sh appends account ID)
+s3:
+  bucket:
+    data: ${S3_BUCKET_DATA:trend-intelligence-data}
+    vectors: ${S3_BUCKET_VECTORS:trend-intelligence-vectors}
+
+sqs:
+  queue:
+    crawljob: ${SQS_CRAWLJOB_QUEUE_URL:}
+
+# Reduce crawl scope for testing
+crawler:
+  max-depth: 2
+  max-urls: 10
+
+logging:
+  level:
+    com.intuit.marketing: DEBUG

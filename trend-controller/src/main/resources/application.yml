@@ -1,0 +1,60 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: trend-controller
+
+# AWS Configuration
+aws:
+  region: us-east-1
+
+# DynamoDB Tables
+dynamodb:
+  table:
+    source: TrendSources
+    trend: TrendTopics
+
+# S3 Buckets
+s3:
+  bucket:
+    data: trend-intelligence-data
+    vectors: trend-intelligence-vectors
+
+# SQS Queue
+sqs:
+  queue:
+    crawljob: ${SQS_CRAWLJOB_QUEUE_URL:trend-crawl-jobs}
+
+# Bedrock Model Configuration
+bedrock:
+  model:
+    llm: amazon.nova-pro-v1:0
+    embedding: amazon.titan-embed-text-v2:0
+
+# Crawler Configuration
+crawler:
+  max-depth: 3
+  max-urls: 100
+  firecrawl:
+    api-key: ${FIRECRAWL_API_KEY:}
+    base-url: https://api.firecrawl.dev
+  rate-limit:
+    requests-per-second: 2
+  retry:
+    max-attempts: 3
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.intuit.marketing: INFO
+    root: WARN

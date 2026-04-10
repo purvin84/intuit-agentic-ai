@@ -1,0 +1,40 @@
+# Build artifacts
+target/
+build/
+dist/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# Node
+node_modules/
+.npm
+.pnpm-store
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+*.local
+
+# Logs
+*.log
+logs/
+
+# CDK
+cdk.out/
+
+# Temp
+tmp/
+temp/

@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # ============================================================
+  # AWS Local Services (for dev without real AWS)
+  # ============================================================
+
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    ports:
+      - "8000:8000"
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,sqs
+      - DEFAULT_REGION=us-east-1
+    volumes:
+      - "./docker/localstack-init.sh:/etc/localstack/init/ready.d/init.sh"
+
+  # ============================================================
+  # Application Services
+  # ============================================================
+
+  trend-controller:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.controller
+    container_name: trend-controller
+    ports:
+      - "8080:8080"
+    environment:
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=local
+      - AWS_SECRET_ACCESS_KEY=local
+      - SPRING_PROFILES_ACTIVE=local
+      - SQS_CRAWLJOB_QUEUE_URL=http://localstack:4566/000000000000/trend-crawl-jobs
+    depends_on:
+      - dynamodb-local
+      - localstack
+
+  trend-insights-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.insights-api
+    container_name: trend-insights-api
+    ports:
+      - "8081:8081"
+    environment:
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=local
+      - AWS_SECRET_ACCESS_KEY=local
+      - SPRING_PROFILES_ACTIVE=local
+    depends_on:
+      - dynamodb-local
+      - localstack
+
+  trend-dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dashboard
+    container_name: trend-dashboard
+    ports:
+      - "3000:80"
+    depends_on:
+      - trend-insights-api

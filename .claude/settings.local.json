@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod +x /Users/purvinpatel/IdeaProjects/intuit-agentic-ai/infrastructure/deploy.sh /Users/purvinpatel/IdeaProjects/intuit-agentic-ai/infrastructure/seed-source-config.sh)",
+      "WebSearch",
+      "Bash(chmod +x /Users/purvinpatel/IdeaProjects/intuit-agentic-ai/scripts/*.sh)",
+      "Bash(mvn clean:*)",
+      "Bash(java -version)",
+      "Bash(mvn -version)",
+      "Bash(ls -lh /Users/purvinpatel/IdeaProjects/intuit-agentic-ai/trend-agent/target/trend-agent-*-jar-with-dependencies.jar)",
+      "Bash(ls -lh /Users/purvinpatel/IdeaProjects/intuit-agentic-ai/trend-controller/target/trend-controller-*.jar)",
+      "Bash(ls -lh /Users/purvinpatel/IdeaProjects/intuit-agentic-ai/trend-insights-api/target/trend-insights-api-*.jar)",
+      "Bash(jar tf:*)",
+      "Bash(jar xf:*)",
+      "Bash(grep -iE \"\\\\.properties$|\\\\.xml$|\\\\.yaml$|\\\\.yml$\")",
+      "Read(//private/tmp/**)",
+      "Bash(rm log4j2.xml)",
+      "Bash(xxd META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat)",
+      "Bash(grep -v \"\\\\.class$\")",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:docs.firecrawl.dev)",
+      "Bash(curl -s https://wsj.com)",
+      "Bash(echo \"exit:$?\")",
+      "Bash(git init:*)",
+      "Bash(git branch:*)",
+      "Bash(grep -q \"^\\\\.env\\\\.local$\" .gitignore)",
+      "Bash(git add:*)"
+    ]
+  }
+}
